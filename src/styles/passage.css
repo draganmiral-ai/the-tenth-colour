@@ -87,3 +87,25 @@
  .opening-artwork .manuscript>.essay-end{margin-top:82px}
 }
 @media(prefers-reduced-motion:reduce){.poem-feature,.poem-feature-copy h2{transition:none}}
+
+/* December: a private evening preparation leads the current writing. */
+.december-passage{background:#17251f;min-height:740px}
+.december-passage .return-disc{width:660px;height:660px;max-width:55vw;max-height:55vw;right:3%;top:30px}
+.december-passage .return-disc:after{box-shadow:inset 40px 0 75px #17251f85}
+.december-passage .return-disc img{object-fit:cover;object-position:68% 55%}
+.december-passage .return-words{max-width:700px}
+.december-passage .return-words h1{font-size:clamp(70px,7.1vw,108px);line-height:.98;max-width:720px}
+.december-passage .return-date{margin-top:42px}
+.december-passage .return-deck{max-width:560px;font-size:25px}
+.december-reader .reader-opening h1{max-width:850px;margin-inline:auto;text-wrap:balance}
+.december-reader .reader-deck{max-width:680px;margin-inline:auto}
+.december-reader .manuscript>.reader-image{width:min(1000px,calc(100vw - 64px));max-width:none;position:relative;left:50%;transform:translateX(-50%)}
+.december-reader .reader-image img{width:100%;height:auto;display:block}
+@media(max-width:700px){
+.december-passage{min-height:0;padding-bottom:26px}
+.december-passage .return-disc{width:300px;height:300px;max-width:none;max-height:none;right:-75px;top:60px;opacity:.7}
+.december-passage .return-words h1{font-size:clamp(50px,12vw,76px);line-height:1.02;position:relative}
+.december-passage .return-date{margin-top:32px;font-size:11px;position:relative}
+.december-passage .return-deck{font-size:22px;max-width:310px;position:relative}
+.december-reader .manuscript>.reader-image{width:calc(100vw - 40px)}
+}

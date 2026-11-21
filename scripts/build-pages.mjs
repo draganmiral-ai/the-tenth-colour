@@ -16,7 +16,7 @@ const before=entries.find(e=>e.slug==='before-you-read')
 const entryHref=slug=>slug==='a-year-of-return'?'/reflection/':`/read/${slug}/`
 const trustBody=`<h1>${esc(journeys.trust.title)}</h1><p>${esc(journeys.trust.deck)}</p>${journeys.trust.sections.map(s=>`<h2>${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}<h2>The voice behind the words</h2>${before.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}`
 const pages=[
- {path:'',title:'Moon Confessions',description:'A quieter place to return. Lived reflections for people exploring Islam, finding their way toward Allah, or learning how to live within faith.'},
+ {path:'',title:'Moon Confessions',image:'/media/december/the-things-we-carry-into-december.jpeg',description:'A quieter place to return. Lived reflections for people exploring Islam, finding their way toward Allah, or learning how to live within faith.'},
  {path:'collection',title:'The Writing',description:'Essays, poems and small confessions. Begin wherever something feels familiar.'},
  {path:'the-quiet-return',title:'The Quiet Return Journal',description:'Thirty gentle reflections, small moments of learning, and space for your own words. An undated journal for new Muslims.',image:'/media/journal/cover.jpg',externalHref:'https://www.amazon.com/dp/B0HKDJK8BL'},
  {path:'films',title:'Quiet films',description:'Small films to sit with. Press play when you are ready.'},
@@ -43,7 +43,7 @@ for(const p of pages){
    const pause=p.photoEssay.breaks.find(item=>item.afterParagraph===t)
    return `<p>${esc(t).replaceAll('\n','<br/>')}</p>${pause?`<figure style="margin:40px 0">${pause.images.map(picture).join('')}${pause.caption?`<figcaption>${esc(pause.caption)}</figcaption>`:''}</figure>`:''}`
  }).join('')}`:null
- const words=photoBody||p.body||(p.paragraphs?`<h1>${esc(p.title)}</h1>${p.paragraphs.map(t=>`<p>${esc(t).replaceAll('\n','<br/>')}</p>`).join('')}`:`<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>`)
+ const words=photoBody||p.body||(p.paragraphs?`<h1>${esc(p.title)}</h1>${p.subtitle?`<p>${esc(p.subtitle)}</p>`:''}${p.imagePlacement==='opening'?`<img src="${esc(p.image)}" alt="${esc(p.imageAlt||'')}" style="max-width:100%;height:auto"/>`:''}${p.paragraphs.map(t=>`<p>${esc(t).replaceAll('\n','<br/>')}</p>`).join('')}`:`<h1>${esc(p.title)}</h1><p>${esc(p.description)}</p>`)
  const links=(p.links||[]).map(link=>`<p><a href="${esc(link.href)}">${esc(link.label)}</a>${link.note?` — ${esc(link.note)}`:''}</p>`).join('')
  html=html.replace(/<noscript>[\s\S]*?<\/noscript>/,`<noscript><article style="max-width:640px;margin:60px auto;padding:20px;font:20px/1.7 Georgia,serif">${words}${links}${p.externalHref?`<p><a href="${esc(p.externalHref)}">View on Amazon</a></p>`:``}<a href="/">Moon Confessions</a></article></noscript>`)
  await writeFile(`dist/${p.path}/index.html`,html)
