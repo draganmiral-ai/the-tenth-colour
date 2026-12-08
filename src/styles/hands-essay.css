@@ -1,0 +1,19 @@
+.hands-passage .return-disc img{object-position:50% 54%}
+.hands-passage .return-words h1{font-size:clamp(82px,9.1vw,138px)}
+.hands-reader .reader-opening{max-width:900px;padding-top:46px}
+.hands-reader h1{max-width:850px;font-size:clamp(58px,7.7vw,105px)}
+.hands-reader .reader-deck{font-size:25px;max-width:610px}
+.hands-reader .manuscript{max-width:690px;margin-top:48px;font-size:19px;line-height:1.95}
+.hands-reader .manuscript>p{margin-bottom:26px}
+.hands-reader .hands-figure{margin:55px -105px 60px}
+.hands-figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.hands-figure figcaption{display:grid;gap:9px;border-top:1px solid var(--line);padding-top:20px;margin-top:20px;max-width:650px;font:13px/1.65 var(--sans);color:var(--muted)}
+.hands-figure figcaption strong{font:27px/1.2 var(--serif);font-weight:400;color:var(--ink)}
+.hands-figure figcaption small{font-size:11px;line-height:1.7}
+.hands-pause{border:0;border-top:1px solid var(--line);width:65px;margin:60px auto}
+.hands-sources{border-top:1px solid var(--line);margin-top:65px;padding-top:20px;font:12px/1.8 var(--sans);color:var(--muted)}
+.hands-sources summary{display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;list-style:none;min-height:44px;font-size:13px}
+.hands-sources summary::-webkit-details-marker{display:none}
+.hands-sources p{margin-top:20px}.hands-sources a{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;margin:12px 0;border-bottom:1px solid var(--line)}
+.night-reading .hands-figure figcaption strong{color:#ece3d1}.night-reading .hands-figure figcaption{color:#c5bcaa}
+@media(max-width:800px){.hands-reader .hands-figure{margin:42px 0 48px}.hands-reader .manuscript{max-width:690px;font-size:17px;line-height:1.9}.hands-reader .reader-opening{padding-top:30px}.hands-reader h1{font-size:60px}.hands-reader .reader-deck{font-size:23px}.hands-figure figcaption{font-size:12px}.hands-figure figcaption strong{font-size:25px}.hands-passage .return-words h1{font-size:78px}}

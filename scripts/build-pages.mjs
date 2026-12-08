@@ -16,7 +16,7 @@ const before=entries.find(e=>e.slug==='before-you-read')
 const entryHref=slug=>slug==='a-year-of-return'?'/reflection/':`/read/${slug}/`
 const trustBody=`<h1>${esc(journeys.trust.title)}</h1><p>${esc(journeys.trust.deck)}</p>${journeys.trust.sections.map(s=>`<h2>${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}<h2>The voice behind the words</h2>${before.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}`
 const pages=[
- {path:'',title:'Moon Confessions',image:'/media/december/the-things-we-carry-into-december.jpeg',description:'A quieter place to return. Lived reflections for people exploring Islam, finding their way toward Allah, or learning how to live within faith.'},
+ {path:'',title:'Moon Confessions',image:'/media/i-knew-those-hands/encounter.jpg',description:'A quieter place to return. Lived reflections for people exploring Islam, finding their way toward Allah, or learning how to live within faith.'},
  {path:'collection',title:'The Writing',description:'Essays, poems and small confessions. Begin wherever something feels familiar.'},
  {path:'the-quiet-return',title:'The Quiet Return Journal',description:'Thirty gentle reflections, small moments of learning, and space for your own words. An undated journal for new Muslims.',image:'/media/journal/cover.jpg',externalHref:'https://www.amazon.com/dp/B0HKDJK8BL'},
  {path:'films',title:'Quiet films',description:'Small films to sit with. Press play when you are ready.'},
