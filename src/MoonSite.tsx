@@ -1,3 +1,5 @@
+import { HandsEssayBody } from './components/HandsEssay'
+import './styles/hands-essay.css'
 import { EssayFigure, PhotoEssayBody } from './components/PhotoEssay'
 import { LetterForm, LettersConfirmed } from './components/LetterForm'
 import { MoonMark } from './components/MoonMark'
@@ -13,7 +15,7 @@ const audience:Record<string,{stages:string[];emotions:string[]}> = audienceData
 const IG='https://www.instagram.com/moonconfessions112/'
 const themes=['Faith & belonging','Light & hope','Becoming & healing','Love & letting go','Ordinary grace']
 const returnEntry:Entry={slug:'a-year-of-return',title:'A Year of Return',category:'Faith & belonging',format:'Reflection',excerpt:'365 days. On gratitude, accountability, and finding a place to return to.',paragraphs:manuscript.trim().split(/\n\s*\n/),image:'/media/return.jpg',video:'/media/return.mp4',source:'Original manuscript, 6 October 2026'}
-const library=[entries.find(e=>e.slug==='the-things-we-carry-into-december')!,entries.find(e=>e.slug==='the-beauty-of-being-here')!,returnEntry,...entries.filter(e=>!['a-year-of-return','the-beauty-of-being-here','the-things-we-carry-into-december'].includes(e.slug))]
+const library=[entries.find(e=>e.slug==='i-knew-those-hands')!,entries.find(e=>e.slug==='the-things-we-carry-into-december')!,entries.find(e=>e.slug==='the-beauty-of-being-here')!,returnEntry,...entries.filter(e=>!['i-knew-those-hands','a-year-of-return','the-beauty-of-being-here','the-things-we-carry-into-december'].includes(e.slug))]
 const href=(e:Entry)=>e.slug==='a-year-of-return'?'/reflection/':`/read/${e.slug}/`
 const nextReads:Record<string,string[]>={
  'the-things-we-carry-into-december':['coming-home','a-year-of-return'],
@@ -38,12 +40,13 @@ function Card({entry,eager=false}:{entry:Entry;eager?:boolean}){return <a classN
 function Home(){
   const piece=(slug:string)=>library.find(e=>e.slug===slug)!
   const december=piece('the-things-we-carry-into-december')
+  const hands=piece('i-knew-those-hands')
   const poem=piece('unprovoked'), morning=piece('the-beauty-of-being-here')
   const sky=piece('imaginary-lover'), faith=piece('coming-home'), stillness=piece('stillness'), gratitude=piece('gratitude'), fear=piece('the-fear-of-the-fear')
   return <main id="main" className="passage-site">
-    <section className="return-passage december-passage" aria-labelledby="return-heading">
-      <div className="return-disc"><img src={december.image} alt={december.imageAlt} fetchPriority="high"/></div>
-      <div className="return-words"><p className="site-purpose">Essays, reflections and short films<br className="purpose-break"/> on faith, love and belonging.</p><p className="return-date">THE LATEST ESSAY · NOVEMBER 2026</p><h1 id="return-heading">The Things<br/>We Carry<br/>Into <em>December.</em></h1><p className="return-deck">On faith, belonging, and finding a new place<br className="purpose-break"/> for the beautiful things we carry with us.</p><a className="line-link" href={href(december)}>Enter the essay <MoonMark/></a></div>
+    <section className="return-passage hands-passage" aria-labelledby="return-heading">
+      <div className="return-disc"><img src={hands.image} alt={hands.imageAlt} fetchPriority="high"/></div>
+      <div className="return-words"><p className="site-purpose">Essays, reflections and short films<br className="purpose-break"/> on faith, love and belonging.</p><p className="return-date">THE LATEST ESSAY · DECEMBER 2026</p><h1 id="return-heading">I Knew<br/>Those <em>Hands.</em></h1><p className="return-deck">I was not looking for my grandmother that morning.</p><a className="line-link" href={href(hands)}>Enter the essay <MoonMark/></a></div>
       <div className="passage-colophon"><p>Every lesson was lived<br/> before it was written.</p><a className="scroll-cue" href="#introduction" aria-label="Scroll to discover the introduction and writing">Scroll to discover <MoonMark/></a></div>
     </section>
     <div className="reading-path wrap">
@@ -52,7 +55,7 @@ function Home(){
         <div><h2 className="welcome-heading">A quieter place<br/> to <em>return.</em></h2><p className="welcome-people">For the one who has found Allah, but is still finding themselves.<br/><br/>For the one still wondering.<br/>For the one learning how to belong.</p><p className="confession-context">You do not have to call yourself Muslim yet to be welcome here.</p><a className="text-link" href="/read/before-you-read/">Before you read <MoonMark/></a></div>
       </section>
       <Tonight/>
-      <section className="story-orbit" id="selected-writing" aria-label="Selected writing">
+      <section className="story-orbit" id="selected-writing" aria-label="Selected writing"><Card entry={december}/>
         <a className="morning-feature" href={href(morning)} aria-labelledby="morning-feature-title">
           <div className="morning-feature-image"><img src={morning.image} alt="" loading="lazy" width="1320" height="2346"/></div>
           <div className="morning-feature-copy"><span className="eyebrow">A SUNDAY ESSAY / 18 OCTOBER 2026</span><h2 id="morning-feature-title">The Beauty<br/>of <em>Being Here</em></h2><p>{morning.excerpt}</p><span className="text-link">Read the essay <MoonMark/></span></div>
@@ -110,14 +113,14 @@ function Reader({entry}:{entry:Entry}){
     {(!openingArtwork||entry.subtitle)&&<p className="reader-deck">{entry.subtitle||entry.excerpt}</p>}
     <div className="reader-tools"><span>{minutes(entry)} min read{entry.slug==='a-year-of-return'?' · 6 October 2026':photoEssay?' · 18 October 2026':''}</span><div><button onClick={save} aria-pressed={saved}>{saved?'Kept ✓':'Keep this piece +'}</button><button onClick={()=>setDark(!dark)} aria-pressed={dark}>{dark?'Light reading':'Dim the page'}</button></div></div>
   </>
-  return <main id="main" className={`reader ${entry.slug==='the-things-we-carry-into-december'?'december-reader':''} ${openingArtwork?'opening-artwork':''} ${photoEssay?'photo-essay':''} ${dark?'night-reading':''}`}>
+  return <main id="main" className={`reader ${entry.slug==='i-knew-those-hands'?'hands-reader':entry.slug==='the-things-we-carry-into-december'?'december-reader':''} ${openingArtwork?'opening-artwork':''} ${photoEssay?'photo-essay':''} ${dark?'night-reading':''}`}>
     <div className="reading-progress" style={{width:`${progress}%`}}/>
     <header className="reader-opening wrap">
       <BackToPath entry={entry}/><a className="back-link" href="/collection/">Back to the writing <MoonMark/></a>
       {photoEssay?<><div className="reader-intro">{heading}</div><EssayFigure images={[photoEssay.opening]} opening/></>:heading}
     </header>
     <article className={`manuscript ${entry.format==='Poem'?'poem':''}`} aria-label={entry.title}>
-      {photoEssay?<PhotoEssayBody entry={entry}/>:<>
+      {entry.slug==='i-knew-those-hands'?<HandsEssayBody entry={entry}/>:photoEssay?<PhotoEssayBody entry={entry}/>:<>
         {entry.paragraphs.slice(0,imageAfter).map((p,i)=><p key={i} className={p.length<35?'quiet-line':''}>{p}</p>)}
         {entry.image&&<div className="reader-image"><img src={entry.image} alt={entry.imageAlt || ''}/>{entry.video&&<FilmPlayer entry={entry}/>}{entry.imageCaption&&<p className="artwork-caption">{entry.imageCaption}</p>}</div>}
         {entry.gallery&&<section className="reader-gallery" aria-label="Images accompanying this reflection"><div>{entry.gallery.map((src,i)=><img key={src} src={src} alt={['A child holding the fabric of an adult’s skirt','A hand beneath a thin sheet of dough','An empty table in warm light'][i]||'A detail from the original series'} loading="lazy"/>)}</div><p>Original Instagram caption. The family photograph mentioned below remains private; these accompanying images are interpretations from the same series.</p></section>}
